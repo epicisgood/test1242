@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbdfaf">
+    <title>7.1 - 7.2 Reading Quiz</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="form-shell">
+      <div class="banner-card">
+        <img src="/assets/quiz-time-banner.png" alt="Quiz Time">
+      </div>
+
+      <form id="quiz-form">
+        <header class="form-card title-card">
+          <div class="accent-bar"></div>
+          <div class="title-content">
+            <h1>7.1 - 7.2 Reading Quiz</h1>
+          </div>
+        </header>
+
+        <section id="questions" aria-label="Quiz questions"></section>
+
+        <section class="form-card response-card">
+          <label for="reading-text" class="question-title">5. Paste a multiple-choice question <span class="required">*</span></label>
+          <textarea id="reading-text" class="expandable-text" name="readingText" rows="1" wrap="off" maxlength="20000" placeholder="Your answer" required></textarea>
+        </section>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-button">Submit</button>
+        </div>
+        <p class="required-note"><span class="required">*</span> Indicates required question</p>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <section id="answer-card" class="form-card answer-card" aria-labelledby="answer-title" hidden>
+        <h2 id="answer-title">AI response</h2>
+        <div id="answer-content" class="answer-content"></div>
+      </section>
+
+      <footer>
+        <p>Independent quiz demo · Not affiliated with Google.</p>
+        <p>Pasted prompts are sent to OpenRouter using openai/gpt-4o.</p>
+      </footer>
+    </main>
+  </body>
+</html>

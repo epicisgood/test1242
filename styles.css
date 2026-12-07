@@ -1,0 +1,285 @@
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/roboto-regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/roboto-medium.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/roboto-bold.ttf") format("truetype");
+}
+
+:root {
+  color-scheme: light;
+  font-family: "Roboto", Arial, Helvetica, sans-serif;
+  color: #1f1f1f;
+  background: #fbdfaf;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 12px 18px 48px;
+  background: #fbdfaf;
+}
+
+.form-shell {
+  width: min(100%, 640px);
+  margin: 0 auto;
+}
+
+.banner-card,
+.form-card {
+  overflow: hidden;
+  border: 1px solid #dadada;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.banner-card {
+  display: flex;
+  margin-bottom: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-card img {
+  display: block;
+  width: 100%;
+  max-height: fit-content;
+  object-fit: contain;
+}
+
+.title-card {
+  margin-bottom: 12px;
+}
+
+.accent-bar {
+  height: 8px;
+  background: #f4b036;
+}
+
+.title-content {
+  padding: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.question-card,
+.response-card,
+.answer-card {
+  margin-bottom: 12px;
+  padding: 24px;
+}
+
+.question-title {
+  display: block;
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.required {
+  color: #d93025;
+}
+
+.required-note {
+  margin: 0 0 18px;
+  color: #d93025;
+  font-size: 12px;
+}
+
+.option-list {
+  display: grid;
+}
+
+.option {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.option input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #f4b036;
+  flex: 0 0 auto;
+}
+
+.option span {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+textarea {
+  display: block;
+  width: min(100%, 300px);
+  height: 36px;
+  min-height: 36px;
+  max-height: 36px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overflow-wrap: normal;
+  white-space: pre;
+  resize: none;
+  border: 0;
+  border-bottom: 1px solid #dadada;
+  border-radius: 0;
+  padding: 8px 0 6px;
+  color: #1f1f1f;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+textarea::-webkit-scrollbar {
+  display: none;
+}
+
+textarea::placeholder {
+  color: #777;
+  opacity: 1;
+}
+
+textarea:focus {
+  border-bottom: 2px solid #f4b036;
+  outline: 0;
+}
+
+button:focus-visible,
+.option input:focus-visible {
+  outline: 2px solid #8a5700;
+  outline-offset: 2px;
+}
+
+.form-actions {
+  margin: 18px 0 12px;
+}
+
+button {
+  min-height: 36px;
+  border: 0;
+  border-radius: 4px;
+  padding: 0 24px;
+  background: #f4b036;
+  color: #1f1f1f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+#form-status {
+  margin: 0 0 12px;
+  color: #5f6368;
+  font-size: 13px;
+}
+
+#form-status:empty {
+  display: none;
+}
+
+.answer-card {
+  border-top: 4px solid #f4b036;
+}
+
+.answer-card h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.answer-content {
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.answer-content p {
+  margin: 0 0 10px;
+}
+
+.answer-content p:last-child {
+  margin-bottom: 0;
+}
+
+footer {
+  padding: 5px 12px;
+  color: #756653;
+  font-size: 12px;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer p + p {
+  margin-top: 5px;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px 12px 32px;
+  }
+
+  .banner-card {
+    height: auto;
+    min-height: 112px;
+    padding: 12px;
+  }
+
+  .banner-card img {
+    max-height: 88px;
+  }
+
+  .title-content,
+  .question-card,
+  .response-card,
+  .answer-card {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+}
+
