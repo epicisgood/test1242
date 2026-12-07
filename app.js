@@ -58,6 +58,7 @@ const questionPool = [
 const questionContainer = document.querySelector("#questions");
 const form = document.querySelector("#quiz-form");
 const readingText = document.querySelector("#reading-text");
+const answerApiUrl = "https://sat.pizzahost.net/personal/answer";
 const submitButton = document.querySelector("#submit-button");
 const statusMessage = document.querySelector("#form-status");
 const answerCard = document.querySelector("#answer-card");
@@ -160,21 +161,26 @@ form.addEventListener("submit", async (event) => {
   answerCard.hidden = true;
 
   try {
-    const response = await fetch("/api/answer", {
+    const response = await fetch(answerApiUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: readingText.value })
     });
-    const result = await response.json();
+    const result = await response.json().catch(() => null);
 
     if (!response.ok) {
-      throw new Error(result.error || "The AI request failed.");
+      throw new Error(result && result.error || `The AI request failed (HTTP ${response.status}).`);
+    }
+    if (!result || typeof result.answer !== "string" || !result.answer.trim()) {
+      throw new Error(result && result.error || "The answer service returned no answer.");
     }
 
     displayAnswer(result.answer);
     statusMessage.textContent = "";
   } catch (error) {
-    statusMessage.textContent = error.message;
+    statusMessage.textContent = error instanceof TypeError
+      ? "Could not reach the answer service. Check your connection and the service's CORS settings."
+      : error.message;
   } finally {
     submitButton.disabled = false;
   }

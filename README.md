@@ -1,25 +1,15 @@
-# Reading quiz demo
+# Reading quiz frontend
 
-A local quiz demo using the supplied banner and bundled Roboto fonts. It is independent and not affiliated with Google. The Roboto font files and their SIL Open Font License are in `assets`.
+This is a static HTML, CSS, and JavaScript frontend. The answer API is hosted separately at `https://sat.pizzahost.net/personal/answer`; no API key is needed in this project.
 
 ## Run locally
 
-Requires Node.js 18 or newer. From this folder, run:
+Serve this folder with any static file server, or publish it to a static web host. For example, with Python:
 
 ```powershell
-npm start
+py -m http.server 8000
 ```
 
-Then open http://127.0.0.1:3000.
+Then open http://127.0.0.1:8000.
 
-The page displays three randomly selected multiple-choice questions and one optional free-response question. Their answers are optional. Paste a multiple-choice question into the final field to request an AI response.
-
-## Configure OpenRouter
-
-Set `OpenRouterApiKey` in the ignored `.env` file:
-
-```text
-OpenRouterApiKey=your_openrouter_api_key
-```
-
-The key is read only by the local server and is never included in browser code. Pasted question text is sent to OpenRouter using the `openai/gpt-4o` model when Submit is used; avoid pasting sensitive information. You can optionally set `OPENROUTER_SITE_URL` and `OPENROUTER_SITE_NAME` for the request attribution headers.
+The answer service must allow browser requests from the frontend's origin using CORS. Submitting the pasted question sends a JSON body in the form `{ "text": "..." }`; the frontend displays the service's `{ "answer": "..." }` response.
